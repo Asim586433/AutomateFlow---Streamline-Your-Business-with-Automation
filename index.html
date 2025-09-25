@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutomateFlow - Streamline Your Business with Automation</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fb;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #3ab0d8;
+            transform: translateY(-2px);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* Form Styles */
+        .form-section {
+            padding: 80px 0;
+            background-color: #f5f7fb;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        /* Funnel Page Styles */
+        .funnel-hero {
+            background: linear-gradient(135deg, var(--secondary), #7209b7);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 0 20px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--accent);
+        }
+        
+        /* Thank You Page Styles */
+        .thank-you {
+            padding: 100px 0;
+            text-align: center;
+            background-color: white;
+        }
+        
+        .thank-you-icon {
+            font-size: 80px;
+            color: var(--success);
+            margin-bottom: 30px;
+        }
+        
+        .thank-you h1 {
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #bbb;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 14px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Homepage -->
+    <div id="homepage">
+        <header>
+            <div class="container">
+                <nav>
+                    <div class="logo">AutomateFlow</div>
+                    <ul class="nav-links">
+                        <li><a href="#homepage">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#lead-capture">Get Started</a></li>
+                        <li><a href="funnel.html">Funnel</a></li>
+                    </ul>
+                    <div class="mobile-menu">☰</div>
+                </nav>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="container">
+                <h1>Streamline Your Business with Automation</h1>
+                <p>AutomateFlow integrates seamlessly with Zapier, WordPress, and Go High Level to automate your lead capture, follow-ups, and sales processes.</p>
+                <a href="#lead-capture" class="btn">Start Automating Today</a>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Powerful Integrations</h2>
+                    <p>Our platform connects with the tools you already use to create a seamless automation workflow.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Zapier Integration</h3>
+                        <p>Connect with thousands of apps to automate workflows and eliminate manual tasks.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔗</div>
+                        <h3>Go High Level</h3>
+                        <p>Automate lead management, follow-ups, and customer communication in one platform.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3>WordPress</h3>
+                        <p>Seamlessly integrate with your WordPress site for a unified digital presence.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lead-capture" class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="form-title">Get Your Free Automation Guide</h2>
+                    <form id="lead-form" action="thank-you.html" method="POST">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="business">Business Type</label>
+                            <select id="business" name="business" class="form-control" required>
+                                <option value="">Select your business type</option>
+                                <option value="service">Service Business</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="agency">Marketing Agency</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Get Your Free Guide</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>AutomateFlow</h3>
+                        <p>Streamlining business processes through intelligent automation solutions.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <a href="#homepage">Home</a>
+                        <a href="#features">Features</a>
+                        <a href="#lead-capture">Get Started</a>
+                        <a href="funnel.html">Funnel</a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact Us</h3>
+                        <p>Email: info@automateflow.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 AutomateFlow. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Funnel Page (hidden by default) -->
+    <div id="funnel-page" style="display: none;">
+        <header>
+            <div class="container">
+                <nav>
+                    <div class="logo">AutomateFlow</div>
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#lead-capture">Get Started</a></li>
+                        <li><a href="funnel.html" class="active">Funnel</a></li>
+                    </ul>
+                    <div class="mobile-menu">☰</div>
+                </nav>
+            </div>
+        </header>
+
+        <section class="funnel-hero">
+            <div class="container">
+                <h1>Schedule Your Demo</h1>
+                <p>See how AutomateFlow can transform your business processes in just 30 minutes.</p>
+                
+                <div class="steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Contact Info</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Business Details</div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Schedule</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="form-title">Tell Us About Your Business</h2>
+                    <form id="funnel-form" action="thank-you.html" method="POST">
+                        <div class="form-group">
+                            <label for="funnel-name">Full Name</label>
+                            <input type="text" id="funnel-name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="funnel-email">Email Address</label>
+                            <input type="email" id="funnel-email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="funnel-phone">Phone Number</label>
+                            <input type="tel" id="funnel-phone" name="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company" name="company" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="employees">Number of Employees</label>
+                            <select id="employees" name="employees" class="form-control" required>
+                                <option value="">Select</option>
+                                <option value="1-10">1-10</option>
+                                <option value="11-50">11-50</option>
+                                <option value="51-200">51-200</option>
+                                <option value="200+">200+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="challenges">Current Challenges</label>
+                            <textarea id="challenges" name="challenges" class="form-control" rows="4" placeholder="Describe your current automation challenges..."></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Schedule My Demo</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>AutomateFlow</h3>
+                        <p>Streamlining business processes through intelligent automation solutions.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <a href="index.html">Home</a>
+                        <a href="#features">Features</a>
+                        <a href="#lead-capture">Get Started</a>
+                        <a href="funnel.html" class="active">Funnel</a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact Us</h3>
+                        <p>Email: info@automateflow.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 AutomateFlow. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Thank You Page (hidden by default) -->
+    <div id="thank-you-page" style="display: none;">
+        <header>
+            <div class="container">
+                <nav>
+                    <div class="logo">AutomateFlow</div>
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#lead-capture">Get Started</a></li>
+                        <li><a href="funnel.html">Funnel</a></li>
+                    </ul>
+                    <div class="mobile-menu">☰</div>
+                </nav>
+            </div>
+        </header>
+
+        <section class="thank-you">
+            <div class="container">
+                <div class="thank-you-icon">✓</div>
+                <h1>Thank You for Signing Up!</h1>
+                <p>We've received your information and will contact you shortly to discuss how AutomateFlow can help streamline your business processes.</p>
+                <p>In the meantime, check out our resources to learn more about how we can help you automate your workflow with Zapier.</p>
+                <a href="index.html" class="btn">Back to Home</a>
+                <a href="funnel.html" class="btn" style="background-color: var(--secondary); margin-left: 10px;">Schedule a Demo</a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>AutomateFlow</h3>
+                        <p>Streamlining business processes through intelligent automation solutions.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <a href="index.html">Home</a>
+                        <a href="#features">Features</a>
+                        <a href="#lead-capture">Get Started</a>
+                        <a href="funnel.html">Funnel</a>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact Us</h3>
+                        <p>Email: info@automateflow.com</p>
+                        <p>Phone: (555) 123-4567</p>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 AutomateFlow. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Form submission handling
+        document.getElementById('lead-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // In a real implementation, you would send this data to your backend
+            // which would then forward it to Go High Level and Zapier
+            console.log('Lead form submitted:', data);
+            
+            // For demo purposes, we'll just redirect to the thank you page
+            // In a real implementation, you would likely use AJAX to submit the form
+            // and then redirect on success
+            window.location.href = 'thank-you.html';
+        });
+
+        document.getElementById('funnel-form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // In a real implementation, you would send this data to your backend
+            // which would then forward it to Go High Level and Zapier
+            console.log('Funnel form submitted:', data);
+            
+            // For demo purposes, we'll just redirect to the thank you page
+            window.location.href = 'thank-you.html';
+        });
+
+        // Simple routing for demo purposes
+        // In a real implementation, you would have separate HTML files
+        function showPage(pageId) {
+            document.getElementById('homepage').style.display = 'none';
+            document.getElementById('funnel-page').style.display = 'none';
+            document.getElementById('thank-you-page').style.display = 'none';
+            
+            document.getElementById(pageId).style.display = 'block';
+        }
+
+        // Check URL and show appropriate page
+        if (window.location.href.includes('funnel.html')) {
+            showPage('funnel-page');
+        } else if (window.location.href.includes('thank-you.html')) {
+            showPage('thank-you-page');
+        } else {
+            showPage('homepage');
+        }
+    </script>
+</body>
+</html>
