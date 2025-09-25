@@ -360,7 +360,7 @@
                         <li><a href="#homepage">Home</a></li>
                         <li><a href="#features">Features</a></li>
                         <li><a href="#lead-capture">Get Started</a></li>
-                        <li><a href="funnel.html">Funnel</a></li>
+                        <li><a href="#" onclick="showPage('funnel-page')">Funnel</a></li>
                     </ul>
                     <div class="mobile-menu">☰</div>
                 </nav>
@@ -405,7 +405,7 @@
             <div class="container">
                 <div class="form-container">
                     <h2 class="form-title">Get Your Free Automation Guide</h2>
-                    <form id="lead-form" action="thank-you.html" method="POST">
+                    <form id="lead-form" onsubmit="submitForm(event, 'thank-you-page')">
                         <div class="form-group">
                             <label for="name">Full Name</label>
                             <input type="text" id="name" name="name" class="form-control" required>
@@ -446,7 +446,7 @@
                         <a href="#homepage">Home</a>
                         <a href="#features">Features</a>
                         <a href="#lead-capture">Get Started</a>
-                        <a href="funnel.html">Funnel</a>
+                        <a href="#" onclick="showPage('funnel-page')">Funnel</a>
                     </div>
                     <div class="footer-section">
                         <h3>Contact Us</h3>
@@ -468,10 +468,10 @@
                 <nav>
                     <div class="logo">AutomateFlow</div>
                     <ul class="nav-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#lead-capture">Get Started</a></li>
-                        <li><a href="funnel.html" class="active">Funnel</a></li>
+                        <li><a href="#" onclick="showPage('homepage')">Home</a></li>
+                        <li><a href="#" onclick="showPage('homepage'); setTimeout(() => { document.getElementById('features').scrollIntoView(); }, 100);">Features</a></li>
+                        <li><a href="#" onclick="showPage('homepage'); setTimeout(() => { document.getElementById('lead-capture').scrollIntoView(); }, 100);">Get Started</a></li>
+                        <li><a href="#" onclick="showPage('funnel-page')" class="active">Funnel</a></li>
                     </ul>
                     <div class="mobile-menu">☰</div>
                 </nav>
@@ -504,7 +504,7 @@
             <div class="container">
                 <div class="form-container">
                     <h2 class="form-title">Tell Us About Your Business</h2>
-                    <form id="funnel-form" action="thank-you.html" method="POST">
+                    <form id="funnel-form" onsubmit="submitForm(event, 'thank-you-page')">
                         <div class="form-group">
                             <label for="funnel-name">Full Name</label>
                             <input type="text" id="funnel-name" name="name" class="form-control" required>
@@ -550,10 +550,10 @@
                     </div>
                     <div class="footer-section">
                         <h3>Quick Links</h3>
-                        <a href="index.html">Home</a>
-                        <a href="#features">Features</a>
-                        <a href="#lead-capture">Get Started</a>
-                        <a href="funnel.html" class="active">Funnel</a>
+                        <a href="#" onclick="showPage('homepage')">Home</a>
+                        <a href="#" onclick="showPage('homepage'); setTimeout(() => { document.getElementById('features').scrollIntoView(); }, 100);">Features</a>
+                        <a href="#" onclick="showPage('homepage'); setTimeout(() => { document.getElementById('lead-capture').scrollIntoView(); }, 100);">Get Started</a>
+                        <a href="#" onclick="showPage('funnel-page')" class="active">Funnel</a>
                     </div>
                     <div class="footer-section">
                         <h3>Contact Us</h3>
@@ -575,10 +575,10 @@
                 <nav>
                     <div class="logo">AutomateFlow</div>
                     <ul class="nav-links">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="#features">Features</a></li>
-                        <li><a href="#lead-capture">Get Started</a></li>
-                        <li><a href="funnel.html">Funnel</a></li>
+                        <li><a href="#" onclick="showPage('homepage')">Home</a></li>
+                        <li><a href="#" onclick="showPage('homepage'); setTimeout(() => { document.getElementById('features').scrollIntoView(); }, 100);">Features</a></li>
+                        <li><a href="#" onclick="showPage('homepage'); setTimeout(() => { document.getElementById('lead-capture').scrollIntoView(); }, 100);">Get Started</a></li>
+                        <li><a href="#" onclick="showPage('funnel-page')">Funnel</a></li>
                     </ul>
                     <div class="mobile-menu">☰</div>
                 </nav>
@@ -591,8 +591,8 @@
                 <h1>Thank You for Signing Up!</h1>
                 <p>We've received your information and will contact you shortly to discuss how AutomateFlow can help streamline your business processes.</p>
                 <p>In the meantime, check out our resources to learn more about how we can help you automate your workflow with Zapier.</p>
-                <a href="index.html" class="btn">Back to Home</a>
-                <a href="funnel.html" class="btn" style="background-color: var(--secondary); margin-left: 10px;">Schedule a Demo</a>
+                <a href="#" onclick="showPage('homepage')" class="btn">Back to Home</a>
+                <a href="#" onclick="showPage('funnel-page')" class="btn" style="background-color: var(--secondary); margin-left: 10px;">Schedule a Demo</a>
             </div>
         </section>
 
@@ -605,10 +605,10 @@
                     </div>
                     <div class="footer-section">
                         <h3>Quick Links</h3>
-                        <a href="index.html">Home</a>
-                        <a href="#features">Features</a>
-                        <a href="#lead-capture">Get Started</a>
-                        <a href="funnel.html">Funnel</a>
+                        <a href="#" onclick="showPage('homepage')">Home</a>
+                        <a href="#" onclick="showPage('homepage'); setTimeout(() => { document.getElementById('features').scrollIntoView(); }, 100);">Features</a>
+                        <a href="#" onclick="showPage('homepage'); setTimeout(() => { document.getElementById('lead-capture').scrollIntoView(); }, 100);">Get Started</a>
+                        <a href="#" onclick="showPage('funnel-page')">Funnel</a>
                     </div>
                     <div class="footer-section">
                         <h3>Contact Us</h3>
@@ -630,56 +630,68 @@
         });
 
         // Form submission handling
-        document.getElementById('lead-form')?.addEventListener('submit', function(e) {
-            e.preventDefault();
+        function submitForm(event, targetPage) {
+            event.preventDefault();
             
             // Collect form data
-            const formData = new FormData(this);
+            const formData = new FormData(event.target);
             const data = Object.fromEntries(formData);
             
             // In a real implementation, you would send this data to your backend
             // which would then forward it to Go High Level and Zapier
-            console.log('Lead form submitted:', data);
+            console.log('Form submitted:', data);
             
-            // For demo purposes, we'll just redirect to the thank you page
+            // For demo purposes, we'll just show the thank you page
+            showPage(targetPage);
+            
             // In a real implementation, you would likely use AJAX to submit the form
             // and then redirect on success
-            window.location.href = 'thank-you.html';
-        });
+        }
 
-        document.getElementById('funnel-form')?.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Collect form data
-            const formData = new FormData(this);
-            const data = Object.fromEntries(formData);
-            
-            // In a real implementation, you would send this data to your backend
-            // which would then forward it to Go High Level and Zapier
-            console.log('Funnel form submitted:', data);
-            
-            // For demo purposes, we'll just redirect to the thank you page
-            window.location.href = 'thank-you.html';
-        });
-
-        // Simple routing for demo purposes
-        // In a real implementation, you would have separate HTML files
+        // Page navigation function
         function showPage(pageId) {
             document.getElementById('homepage').style.display = 'none';
             document.getElementById('funnel-page').style.display = 'none';
             document.getElementById('thank-you-page').style.display = 'none';
             
             document.getElementById(pageId).style.display = 'block';
+            
+            // Scroll to top when changing pages
+            window.scrollTo(0, 0);
+            
+            // Update URL without causing page reload
+            const state = { page: pageId };
+            const title = document.title;
+            const url = pageId === 'homepage' ? 'index.html' : pageId + '.html';
+            history.pushState(state, title, url);
         }
 
-        // Check URL and show appropriate page
-        if (window.location.href.includes('funnel.html')) {
-            showPage('funnel-page');
-        } else if (window.location.href.includes('thank-you.html')) {
-            showPage('thank-you-page');
-        } else {
-            showPage('homepage');
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(event) {
+            if (event.state && event.state.page) {
+                showPage(event.state.page);
+            } else {
+                showPage('homepage');
+            }
+        });
+
+        // Initialize the page based on URL
+        function initPage() {
+            const path = window.location.pathname;
+            if (path.includes('funnel.html')) {
+                showPage('funnel-page');
+            } else if (path.includes('thank-you.html')) {
+                showPage('thank-you-page');
+            } else {
+                showPage('homepage');
+            }
         }
+
+        // Initialize the page when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initPage);
+        
+        // Also initialize when page is fully loaded
+        window.addEventListener('load', initPage);
     </script>
 </body>
 </html>
